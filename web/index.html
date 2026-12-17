@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Cultural · Barcelonès</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div>
+          <h1>Agenda Cultural · Barcelonès</h1>
+          <p id="status" class="status">Carregant activitats...</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="reset-filters" class="btn-secondary" type="button" hidden>Netejar filtres</button>
+          <button
+            id="refresh-btn"
+            class="btn-refresh"
+            type="button"
+            title="Consulta les últimes novetats disponibles a les fonts"
+          >
+            <span class="refresh-icon" aria-hidden="true">↻</span>
+            <span class="refresh-label">Actualitzar ara</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="filter-when" aria-label="Filtrar per dates">
+          <option value="all">Totes les dates</option>
+          <option value="today">Avui</option>
+          <option value="tomorrow">Demà</option>
+          <option value="weekend">Aquest cap de setmana</option>
+          <option value="week" selected>Propers 7 dies</option>
+          <option value="month">Propers 30 dies</option>
+          <option value="custom">Triar un dia...</option>
+        </select>
+
+        <input
+          type="date"
+          id="filter-date"
+          class="date-input"
+          aria-label="Seleccionar data concreta"
+          hidden
+        />
+
+        <select id="filter-city" aria-label="Filtrar per localitat">
+          <option value="all">Tot el Barcelonès</option>
+        </select>
+
+        <select id="filter-category" aria-label="Filtrar per tipus d'esdeveniment">
+          <option value="all">Tots els tipus</option>
+        </select>
+
+        <input
+          type="search"
+          id="filter-search"
+          class="search-input"
+          placeholder="Cerca títol o espai..."
+          aria-label="Cercar per títol o espai"
+        />
+
+        <label class="chip">
+          <input type="checkbox" id="filter-free" /> Gratuït
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="events-list" class="grid"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>
